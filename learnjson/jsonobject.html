@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>Jsonobject</title>
+        <script>
+            var p={
+                "id":"p1",
+                "name":"Book 1",
+                "price":100,
+                "image":"book1.png"
+            }
+        </script>
+    </head>
+    <body>
+        <h3>Thông tin chi tiết sản phẩm:</h3>
+        <table border="1">
+            <tr>
+                <td>Mã sản phẩm:</td>
+                <td id="tdma"></td>
+            </tr>
+            <tr>
+                <td>Tên sản phẩm:</td>
+                <td id="tdten"></td>
+            </tr>
+            <tr>
+                <td>Giá sản phẩm:</td>
+                <td id="tdgia"></td>
+            </tr>
+            <tr>
+                <td>Hình sản phẩm:</td>
+                <td>
+                    <img id="imghinh" width="150" height="150"/>
+                </td>
+            </tr>
+        </table>
+        <script>
+            function tai_chitiet_sanpham()
+            {
+                document.getElementById("tdma").innerText=p.id
+                document.getElementById("tdten").innerText=p.name
+                document.getElementById("tdgia").innerText=p.price
+                imghinh=document.getElementById("imghinh")
+                imghinh.setAttribute("src","image/"+p.image)
+                imghinh.setAttribute("alt","Hình tui đâu bà ")
+            }
+            tai_chitiet_sanpham()
+        </script>
+    </body>
+</html>

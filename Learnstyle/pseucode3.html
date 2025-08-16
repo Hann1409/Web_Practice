@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <title>Tiêu đề trang</title>
+        <style>
+            tbody tr:nth-child(even){
+                background-color: yellow;
+            }
+            tbody tr:nth-child(odd){
+                background-color: pink;
+            }
+            tbody tr:hover{
+                background-color: cyan;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <table border="1">
+            <caption>Danh sách sp của tui</caption>
+            <thead>
+                <tr>
+                    <th>Mã sp</th>
+                    <th>Tên sp</th>
+                    <th>Giá sp</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sp1</td>
+                    <td>Thuốc ho</td>
+                    <td>100</td>
+                </tr>
+                <tr>
+                    <td>Sp2</td>
+                    <td>Thuốc trỉ</td>
+                    <td>5000</td>
+                </tr>
+                <tr>
+                    <td>Sp3</td>
+                    <td>Thuốc cảm</td>
+                    <td>20</td>
+                </tr>
+                <tr>
+                    <td>Sp4</td>
+                    <td>Thuốc hôi lách</td>
+                    <td>300</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Designed by Han</td>
+                </tr>
+            </tfoot>
+        </table>
+    </body>
+</html>

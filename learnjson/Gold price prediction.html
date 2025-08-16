@@ -1,0 +1,232 @@
+<html>
+    <head>
+        <title>Lãi suất ngân hàng</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+    
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f7f7f7;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+            }
+    
+            .box-category {
+                background: #fff;
+                border: 1px solid #e5e5e5;
+                width: 320px;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+    
+            .title-box-category {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 16px;
+                font-weight: bold;
+                border-bottom: 2px solid #800020;
+                padding-bottom: 5px;
+                color: #222;
+            }
+    
+            .title-box-category .note-kh {
+                font-size: 13px;
+                color: #666;
+            }
+    
+            .tab-tt {
+                display: flex;
+                margin: 10px 0;
+                border-radius: 5px;
+                background: #f1f1f1;
+                overflow: hidden;
+            }
+    
+            .tab-laisuat {
+                flex: 1;
+                text-align: center;
+                padding: 8px;
+                font-size: 14px;
+                font-weight: bold;
+                cursor: pointer;
+                color: #444;
+            }
+    
+            .tab-laisuat.active {
+                background: #fff;
+                border: 1px solid #800020;
+                color: #800020;
+            }
+    
+            .list-ls-bank {
+                list-style: none;
+            }
+    
+            .flexbox {
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 0;
+                font-size: 14px;
+                border-bottom: 1px solid #e5e5e5;
+            }
+    
+            .flexbox:last-child {
+                border-bottom: none;
+            }
+    
+            .name-bank {
+                font-weight: bold;
+            }
+    
+            .number-bank {
+                color: #333;
+            }
+    
+            .note-kh {
+                display: block;
+                margin-top: 10px;
+                font-size: 13px;
+                color: #666;
+                text-align: center;
+            }
+    
+    
+        </style>
+    </head>
+    <body>
+    
+        <div class="box-category box-laisuat-bank box-sponsor-bg">
+            <hgroup class="width_common title-box-category">
+                <h2 class="parent-cate"><a class="inner-title">Lãi suất ngân hàng</a></h2>
+                <span class="right note-kh">% năm</span>
+            </hgroup>
+            <ul class="width_common tab-tt">
+                <li class="tab-laisuat active" data-content="vnd"><a href="javascript:void(0);">VNĐ</a></li>
+                <li class="tab-laisuat" data-content="usd"><a href="javascript:void(0);">USD</a></li>
+                <li class="tab-laisuat" data-content="vang"><a href="javascript:void(0);">Vàng</a></li>
+            </ul>
+            <ul class="width_common list-ls-bank" id="content-vnd">
+                <li class="flexbox">
+                                <span class="name-bank">NamA Bank</span>
+                                <span class="number-bank">7,20</span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">SHB</span>
+                                <span class="number-bank">7,00</span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">TPBank</span>
+                                <span class="number-bank">7,35</span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">BVBank</span>
+                                <span class="number-bank">4,60</span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">SCB</span>
+                                <span class="number-bank">7,30</span>
+                            </li>
+            </ul>
+            <ul class="width_common list-ls-bank" style="display:none;" id="content-usd">
+                <li class="flexbox">
+                                <span class="name-bank">NamA Bank</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">SHB</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">TPBank</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">BVBank</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">SCB</span>
+                                <span class="number-bank"></span>
+                            </li>
+            </ul>
+            <ul class="width_common list-ls-bank" style="display:none;" id="content-vang">
+                <li class="flexbox">
+                                <span class="name-bank">NamA Bank</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">SHB</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">TPBank</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">BVBank</span>
+                                <span class="number-bank"></span>
+                            </li><li class="flexbox">
+                                <span class="name-bank">SCB</span>
+                                <span class="number-bank"></span>
+                            </li>
+            </ul>
+            <span class="left note-kh">Kỳ hạn 12 tháng</span>
+        </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const tabs = document.querySelectorAll('.tab-laisuat');
+        const apiUrl = 'https://gw.vnexpress.net/th?types=lai_suat_ngan_hang_v2';
+    
+        // Function to fetch and display data
+        function fetchData(currency) {
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    const banks = data.data.lai_suat_ngan_hang_v2[currency].banks;
+                    const contentId = `content-${currency}`;
+                    const contentElement = document.getElementById(contentId);
+                    contentElement.innerHTML = ''; // Clear previous content
+    
+                    banks.forEach(bank => {
+                        const listItem = document.createElement('li');
+                        listItem.className = 'flexbox';
+                        listItem.innerHTML = `
+                            <span class="name-bank">${bank.name}</span>
+                            <span class="number-bank">${bank.value || 'N/A'}</span>
+                        `;
+                        contentElement.appendChild(listItem);
+                    });
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+    
+        // Event listener for tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                // Hide all content lists
+                document.querySelectorAll('.list-ls-bank').forEach(list => {
+                    list.style.display = 'none';
+                });
+    
+                // Add active class to clicked tab
+                this.classList.add('active');
+                const currency = this.getAttribute('data-content');
+                const contentId = `content-${currency}`;
+                const contentElement = document.getElementById(contentId);
+    
+                // Display the corresponding content list
+                contentElement.style.display = 'block';
+    
+                // Fetch and display data for the selected currency
+                fetchData(currency);
+            });
+        });
+    
+        // Fetch and display data for the default active tab (VNĐ)
+        fetchData('vnd');
+    });
+    
+    </script>
+    
+    </body>
+</html>

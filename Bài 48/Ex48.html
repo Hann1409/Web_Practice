@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jackson Electronics - Registration Form</title>
+    <style>
+        body {
+            background-color: #89c0f0;
+            font-family: sans-serif;
+        }
+        hr {
+            height: 1.5px;
+            background-color: #3b2b04;
+            border: none;
+        }
+        form {
+            width: 600px;
+            margin: 0 auto;
+        }
+        .form-row {
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        label {
+            width: 150px;
+            display: inline-block;
+        }
+        input[type="text"], select {
+            width: 150px;
+        }
+        .short-input {
+            width: 50px !important;
+        }
+        textarea {
+            width: 300px;
+            height: 100px;
+        }
+        .inline-inputs {
+            display: flex;
+            align-items: center;
+        }
+        .inline-inputs label {
+            width: auto;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .radio-row, .checkbox-row {
+            display: flex;
+            gap: 50px;
+            margin: 2px 0;
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .buttons button {
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <img src="image/Jackson.gif">
+        <h1>Registration Form</h1>
+        <p>Register your Jackson Electronics product here</p>
+    </center>
+    
+    <form id="registrationForm">
+        <div class="form-row">
+            <label for="firstName">First Name:</label>
+            <div class="inline-inputs">
+                <input type="text" name="firstName" id="firstName" required>
+                <label for="lastName">Last Name:</label>
+                <input type="text" name="lastName" id="lastName" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <label for="address1">Address #1:</label>
+            <input type="text" name="address1" id="address1" required>
+        </div>
+        
+        <div class="form-row">
+            <label for="address2">Address #2:</label>
+            <input type="text" name="address2" id="address2">
+        </div>
+        
+        <div class="form-row">
+            <label for="city">City:</label>
+            <div class="inline-inputs">
+                <input type="text" name="city" id="city" required>
+                <label for="state">State:</label>
+                <input type="text" name="state" id="state" class="short-input" required>
+                <label for="zip">Zip:</label>
+                <input type="text" name="zip" id="zip" class="short-input" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <label for="country">Country:</label>
+            <input type="text" name="country" id="country" value="United States" readonly>
+        </div>
+        
+        <hr>
+
+        <div class="form-row">
+            <label for="product">Product:</label>
+            <select name="product" id="product" required>
+                <option>ScanMaster</option>
+            </select>
+        </div>
+        
+        <div class="form-row">
+            <label for="datePurchased">Date Purchased:</label>
+            <input type="text" name="datePurchased" id="datePurchased" required>
+        </div>
+        
+        <div class="form-row">
+            <label for="serialNumber">Serial #:</label>
+            <input type="text" name="serialNumber" id="serialNumber" required>
+        </div>
+        
+        <div class="form-row">
+            <label>Used for:</label>
+            <div class="radio-group">
+                <div class="radio-row">
+                    <span><input type="radio" name="usedFor" value="home"> Home</span>
+                    <span><input type="radio" name="usedFor" value="education"> Educational Institution</span>
+                </div>
+                <div class="radio-row">
+                    <span><input type="radio" name="usedFor" value="business"> Business</span>
+                    <span><input type="radio" name="usedFor" value="other"> Other</span>
+                </div>
+                <div class="radio-row">
+                    <span><input type="radio" name="usedFor" value="government"> Government</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <label>System (check all that apply):</label>
+            <div class="checkbox-group">
+                <div class="checkbox-row">
+                    <span><input type="checkbox" name="system" value="windows"> Windows</span>
+                    <span><input type="checkbox" name="system" value="unix"> UNIX</span>
+                </div>
+                <div class="checkbox-row">
+                    <span><input type="checkbox" name="system" value="mac"> Macintosh</span>
+                    <span><input type="checkbox" name="system" value="other"> Other</span>
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+
+        <div class="form-row">
+            <label for="comments">Comments?</label>
+            <textarea name="comments" id="comments"></textarea>
+        </div>
+        
+        <div class="buttons">
+            <button type="submit" onclick="alert('Đăng ký')">Click to register</button>
+            <button type="reset" onclick="alert('Xóa dữ liệu trên Form')">Click to cancel</button>
+        </div>
+    </form>
+</body>
+</html>

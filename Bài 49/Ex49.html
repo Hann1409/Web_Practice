@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Classifieds Search Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #E0FFFF;
+        }
+        .container {
+            width: 600px;
+            margin: 20px auto;
+            border: 1px solid blue;
+            padding: 20px;
+            background-color: #E0FFFF;
+        }
+        h1 {
+            color: red;
+            text-align: left;
+            margin-top: 0;
+            border-bottom: 1px solid #000;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin: 15px 0;
+        }
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .checkbox-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1px;
+        }
+        .date-range {
+            margin: 15px 0;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 5px;
+            margin: 5px 0;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-start;  
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .date-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .date-inputs input {
+            width: 100px;
+        }
+        .date-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .date-section p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Online Classifieds Search Form</h1>
+    <form>    
+        <div class="section">
+            <p><b>1) Search for a classified in the following sections:</b></p>
+            <div class="radio-group">
+                <label><input type="radio" name="section" value="employment"> Employment</label>
+                <label><input type="radio" name="section" value="personal"> Personal</label>
+                <label><input type="radio" name="section" value="for-sale"> For Sale</label>
+                <label><input type="radio" name="section" value="miscellaneous"> Miscellaneous</label>
+                <label><input type="radio" name="section" value="housing"> Housing</label>
+                <label><input type="radio" name="section" value="all"> All of the above</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <p><b>2) Search the following publications:</b></p>
+            <div class="checkbox-rows">
+                <div class="checkbox-row">
+                    <label><input type="checkbox"> Midwest times</label>
+                    <label><input type="checkbox"> Modern News</label>
+                    <label><input type="checkbox"> Employment Today</label>
+                </div>
+                <div class="checkbox-row">
+                    <label><input type="checkbox"> Great Lakes Classifieds</label>
+                    <label><input type="checkbox"> Middleton Daily</label>
+                    <label><input type="checkbox"> Cashtown Daily News</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="date-section">
+                <p><b>3) From to</b></p>
+                <input type="date" placeholder="mm/dd/yy">
+                <p>to</p>
+                <input type="date" placeholder="mm/dd/yy">
+            </div>
+        </div>
+
+        <div class="section">
+            <p><b>4) Enter a few keywords to describe the classified.</b></p>
+            <input type="text">
+        </div>
+
+        <div class="section">
+            <p><b>5) Click one of the options below:</b></p>
+            <div class="buttons">
+                <button type="button"  onclick="alert('Search')">
+                    <img src="image/Search.gif">
+                </button>
+                <button type="button" onclick="window.location.href='help.html';">
+                    <img src="image/Help.gif">
+                </button>
+                <button type="reset" onclick="alert('Xóa trắng dữ liệu trên Form')">
+                    <img src="image/Cancel.gif">
+                </button>
+            </div>
+        </div>
+    </div>
+    </form>
+</body>
+</html>

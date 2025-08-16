@@ -1,0 +1,75 @@
+<html>
+    <head>
+        <title>Tiêu đề trang</title>
+    </head>
+    <body>
+        <script>
+            function hienthi_sinhvien() {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "dataset.html", true);
+            xhr.send();
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        var xmlDoc = xhr.responseXML;
+                        if (!xmlDoc) {
+                            alert("Lỗi: Không thể tải hoặc phân tích dữ liệu XML.");
+                            return;
+                        }
+
+                        var sinhVien = xmlDoc.getElementsByTagName("sinhvien")[0];
+                        if (!sinhVien) {
+                            alert("Không tìm thấy dữ liệu sinh viên!");
+                            return;
+                        }
+
+                        // Lấy thông tin sinh viên
+                        var masv = sinhVien.getElementsByTagName("mssv")[0]?.textContent || "N/A";
+                        var tensv = sinhVien.getElementsByTagName("hoTen")[0]?.textContent || "N/A";
+                        var ngaysinh = sinhVien.getElementsByTagName("ngaySinh")[0]?.textContent || "N/A";
+                        var gioitinh = sinhVien.getElementsByTagName("gioiTinh")[0]?.textContent || "N/A";
+                        var hinh = sinhVien.getElementsByTagName("hinh")[0]?.textContent || "";
+
+                        // Hiển thị dữ liệu lên giao diện
+                        document.getElementById("masv").innerText = masv;
+                        document.getElementById("tensv").innerText = tensv;
+                        document.getElementById("ngaysinh").innerText = ngaysinh;
+                        document.getElementById("gioitinh").innerText = gioitinh;
+                        document.getElementById("hinh").setAttribute("src", hinh ? "image/" + hinh : "placeholder.jpg");
+
+                    } else {
+                        alert("Lỗi khi tải dữ liệu. Mã lỗi: " + xhr.status);
+                    }
+                }
+            };
+        }
+        </script>
+        <h1>Thông tin sinh viên</h1>
+        <table border="1">
+            <tr>
+                <td>Mã:</td>
+                <td id="masv"></td>
+            </tr>
+            <tr>
+                <td>Tên:</td>
+                <td id="tensv"></td>
+            </tr>
+            <tr>
+                <td>Ngày sinh:</td>
+                <td id="ngaysinh"></td>
+            </tr>
+            <tr>
+                <td>Giới tính:</td>
+                <td id="gioitinh"></td>
+            </tr>
+            <tr>
+                <td>Hình:</td>
+                <td>
+                    <img id="hinh" width="100" height="100" src="hinh">    
+                </td>
+            </tr>
+        </table>
+        <button onclick="hienthi_sinhvien()">Hiển thị sinh viên</button>
+    </body>
+</html>
